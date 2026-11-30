@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101827">
+    <title>Benjamin Calculator PRO 2.0</title>
+    <link rel="stylesheet" href="style.css">
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#080d1b">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+
+<div id="splashScreen">
+    <div class="splash-logo">B</div>
+    <h1>BENJAMIN</h1>
+    <p>CALCULATOR PRO 2.0</p>
+    <div class="loader"></div>
+</div>
+
+<div class="calculator" id="mainCalculator">
+
+    <header>
+        <h2>BENJAMIN PRO</h2>
+
+        <div class="header-buttons">
+            <button onclick="toggleTheme()">🌙</button>
+            <button onclick="showHistory()">📜</button>
+            <button onclick="clearHistory()">🗑️</button>
+            <button onclick="toggleAngle()" id="angleBtn">DEG</button>
+        </div>
+    </header>
+
+    <div class="screen">
+        <div id="historyDisplay"></div>
+        <input type="text" id="display" value="0" readonly>
+    </div>
+
+    <div class="scientific-buttons">
+        <button onclick="scientific('sin')">sin</button>
+        <button onclick="scientific('cos')">cos</button>
+        <button onclick="scientific('tan')">tan</button>
+        <button onclick="scientific('sqrt')">√</button>
+
+        <button onclick="scientific('square')">x²</button>
+        <button onclick="scientific('pi')">π</button>
+        <button onclick="scientific('log')">log</button>
+        <button onclick="scientific('ln')">ln</button>
+    </div>
+
+    <div class="buttons">
+        <button class="special" onclick="clearDisplay()">AC</button>
+        <button class="special" onclick="deleteLast()">DEL</button>
+        <button class="operator" onclick="appendValue('%')">%</button>
+        <button class="operator" onclick="appendValue('/')">÷</button>
+
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button class="operator" onclick="appendValue('*')">×</button>
+
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button class="operator" onclick="appendValue('-')">−</button>
+
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button class="operator" onclick="appendValue('+')">+</button>
+
+        <button onclick="toggleSign()">+/-</button>
+        <button onclick="appendValue('0')">0</button>
+        <button onclick="appendValue('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+
+    <footer>BENJAMIN CALCULATOR PRO 2.0</footer>
+
+</>
+
+<script src="script.js"></script>
+  
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => console.log("BENJAMIN OFFLINE READY"))
+            .catch(error => console.log("Service Worker Error:", error));
+    });
+}
+</script>
+
+</body>
+</html>
